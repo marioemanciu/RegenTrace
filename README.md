@@ -14,5 +14,5 @@ Mario Ciuciu - mario.ciuciu2@mail.dcu.ie - 31075 - Chair & Scribe/Recorder
 
 Emmanuel Atuns - emmanuel.atuns2@mail.dcu.ie - 55778 - Timekeeper
 
-
+Ivanna Vereshchynska - ivanna.vereshchynska2@mail.dcu.ie - 28425 - Sceptic / Reader
 
