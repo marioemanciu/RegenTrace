@@ -16,5 +16,5 @@ Emmanuel Atuns - emmanuel.atuns2@mail.dcu.ie - 55778 - Timekeeper
 
 Ivanna Vereshchynska - ivanna.vereshchynska2@mail.dcu.ie - 28425 - Sceptic / Energiser
 
-Chirag Sapakale - chirag.sapakale2@mail.dcu.ie - - Reader & Reviewer/Observer
+Chirag Sapakale - chirag.sapakale2@mail.dcu.ie - 38568 - Reader & Reviewer/Observer
 
