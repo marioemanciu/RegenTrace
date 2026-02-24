@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}RegenTrace{% endblock %}</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; margin: 0; padding: 20px; background: #f8f9fa; color: #333; }
+        .hero-section { background: linear-gradient(135deg, #4CAF50, #2E7D32); color: white; padding: 80px 20px; text-align: center; border-radius: 10px; }
+        .hero-section h1 { font-size: 3rem; margin-bottom: 20px; }
+        nav { display: flex; justify-content: center; gap: 30px; margin: 30px 0; background: #e8f5e8; padding: 15px; border-radius: 8px; }
+        .nav-link { color: #2E7D32; text-decoration: none; font-weight: bold; padding: 10px 20px; border: 2px solid transparent; border-radius: 25px; transition: all 0.3s; }
+        .nav-link:hover { background: #4CAF50; color: white; border-color: #4CAF50; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        button { background: #4CAF50; color: white; border: none; padding: 12px 24px; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #45a049; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'landing:home' %}" class="nav-link">Home</a>
+        <a href="{% url 'about:about' %}" class="nav-link">About</a>
+        <a href="{% url 'beef:beef' %}" class="nav-link">Beef</a>
+        <a href="{% url 'dairy:dairy' %}" class="nav-link">Dairy</a>
+        <a href="{% url 'vegetable:vegetable' %}" class="nav-link">Vegetable</a>
+        <a href="{% url 'grain:grain' %}" class="nav-link">Grain</a>
+    </nav>
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>
