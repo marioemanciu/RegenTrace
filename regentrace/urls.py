@@ -20,9 +20,9 @@ from django.urls import path, include
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('landing.urls')),
-    path('about/', include('about.urls')),
-    path('beef/', include('beef.urls')),
-    path('dairy/', include('dairy.urls')),
-    path('vegetable/', include('vegetable.urls')),
-    path('grain/', include('grain.urls')),
+    path('about/', include('about.urls', namespace='about')),  
+    path('beef/', include('beef.urls', namespace='beef')),
+    path('dairy/', include('dairy.urls', namespace='dairy')),
+    path('vegetable/', include('vegetable.urls', namespace='vegetable')),
+    path('grain/', include('grain.urls', namespace='grain')),
 ]
