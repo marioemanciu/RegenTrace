@@ -10,6 +10,6 @@ Regenerative agriculture focuses on soil health, carbon tracking, and biodiversi
 
 ### Group Members
 
-Mario Ciuciu - mario.ciuciu2@mail.dcu.ie - 31075 - Project Manager
+Mario Ciuciu - mario.ciuciu2@mail.dcu.ie - 31075 - Chair & Scribe/Recorder
 
 
