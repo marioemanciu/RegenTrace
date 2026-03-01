@@ -3,5 +3,5 @@ from . import views
 
 app_name = 'beef'  
 urlpatterns = [
-    path('', views.beef, name='beef'),  
+    path('trace/', views.beef_trace, name='beef_trace'), 
 ]

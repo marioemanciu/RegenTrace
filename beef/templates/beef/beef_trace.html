@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}🥩 Ireland's Top Beef Farms{% endblock %}
+{% block content %}
+
+<!-- Search Feature -->
+<section class="dual-search-section">
+    <div class="container">
+        <div class="search-row">
+            <div class="search-card beef-search">
+    <h3>🥩 Trace Beef</h3>
+    <form method="GET">
+        <input type="text" name="qr" placeholder="e.g Dawn-Beef" value="{{ request.GET.qr|default:'' }}" class="search-input">
+        <button type="submit" class="search-btn beef-btn">🔍 Trace</button>
+    </form>
+    
+    {% if request.GET.qr and product %}
+        <div class="search-result"> 
+            <strong>{{ product.farm }}</strong>
+            | {{ product.carbon_kg }}kg Carbon emissions
+            
+            
+            <!-- Grass Fed & Free Range Badges -->
+            <div class="product-badges">
+    <span class="badge {% if product.grass_fed %}green-check{% else %}red-x{% endif %}">
+        {{ product.grass_fed|yesno:"✅ Grass Fed,❌ Not Grass Fed" }}
+    </span>
+    <span class="badge {% if product.free_range %}green-check{% else %}red-x{% endif %}">
+        {{ product.free_range|yesno:"✅ Free Range,❌ Not Free Range" }}
+    </span>
+</div>
+            
+    {% endif %}
+</div>
+
+           
+            <div class="search-card farm-search">
+                <h3>🏭 Trace Farm</h3>
+                <form method="GET">
+                    <input type="text" name="farm" placeholder="e.g Dawn Meats" value="{{ request.GET.farm|default:'' }}" class="search-input">
+                    <button type="submit" class="search-btn farm-btn">🔍 Trace</button>
+                </form>
+                {% if request.GET.farm and traced_farm %}
+                    <div class="search-result">
+                        <strong>{{ traced_farm.regen_score }}/10</strong> {{ traced_farm.name }}
+                        <br><small>Location: {{ traced_farm.location }}</small>
+                        <br><small>Traceability: {{ traced_farm.traceability }}</small>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<div class="beef-page">
+    <!-- Top Farms Hero -->
+    <section class="top-farms-hero">
+        <div class="container">
+            <h1>🥩 Ireland's Top Regenerative Beef Farms</h1>
+            <p>Discover sustainable beef producers leading the way in Ireland.</p>
+        </div>
+    </section>
+
+    <!-- Farms Grid -->
+    <section class="farms-grid section">
+        <div class="container">
+            <div class="farm-card">
+                <div class="farm-logo">🏭</div>
+                <h3>Dawn Meats</h3>
+                <p>Industry leader in sustainable beef processing. 63% emissions reduction, 100% renewable energy, supports regenerative farm partners nationwide.</p>
+                <div class="farm-location">Waterford, Ireland</div>
+            </div>
+
+            <div class="farm-card">
+                <div class="farm-logo">🌿</div>
+                <h3>Lough Owel Organic Farm</h3>
+                <p>100% organic, grass-fed Aberdeen Angus beef on shores of Lough Owel. Chemical-free, highest animal welfare standards.</p>
+                <div class="farm-location">Co. Westmeath</div>
+            </div>
+
+            <div class="farm-card">
+                <div class="farm-logo">🐄</div>
+                <h3>Donabate Dexter Farm</h3>
+                <p>Free-range Dexter beef, pork, lamb. Ethical, organic methods on former Turvey Golf Club lands. Local community focus.</p>
+                <div class="farm-location">Co. Dublin</div>
+            </div>
+
+            <div class="farm-card">
+                <div class="farm-logo">🥩</div>
+                <h3>Finnow Farm</h3>
+                <p>Premium Irish Wagyu beef specialists. Grass-fed, organic certified, third-generation family farm in scenic Cork mountains.</p>
+                <div class="farm-location">Co. Cork</div>
+            </div>
+
+            <div class="farm-card">
+                <div class="farm-logo">🐮</div>
+                <h3>Blackcastle Farm</h3>
+                <p>Purebred Irish Piedmontese beef. Family farm prioritizing sustainable practices and premium genetics.</p>
+                <div class="farm-location">Heart of Ireland</div>
+            </div>
+        </div>
+    </section>
+
+    
+</div>
+{% endblock %}

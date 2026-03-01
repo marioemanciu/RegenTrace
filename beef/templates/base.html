@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}RegenTrace{% endblock %}</title>
+    {% load static %}
+     <link rel="stylesheet" href="{% static 'css/regen_style.css' %}?v=2">
+</head>
+<body>
+    <nav>
+        <!--navigation menu -->
+        <a href="/">Home</a> | 
+        <a href="/beef/">Beef</a> | 
+        <a href="/about/">About</a>
+    </nav>
+    
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+    
+    <footer>
+        <p>&copy; 2026 RegenTrace - Sustainable Irish Farming</p>
+    </footer>
+</body>
+</html>
