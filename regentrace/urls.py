@@ -16,7 +16,8 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
-
+from django.conf import settings
+from django.conf.urls.static import static
 path('core/', include('core.urls')),
 handler404 = 'core.views.page_not_found'
 
@@ -29,6 +30,6 @@ urlpatterns = [
     path('dairy/', include('dairy.urls', namespace='dairy')),
     path('vegetable/', include('vegetable.urls', namespace='vegetable')),
     path('grain/', include('grain.urls', namespace='grain')),
-]
+] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 
 handler404 = 'core.views.page_not_found'
