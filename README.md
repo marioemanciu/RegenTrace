@@ -18,3 +18,7 @@ Ivanna Vereshchynska - ivanna.vereshchynska2@mail.dcu.ie - 28425 - Sceptic / Ene
 
 Chirag Sapakale - chirag.sapakale2@mail.dcu.ie - 38568 - Reader & Reviewer/Observer
 
+## Note:
+please use 'python manage.py migrate'command before you runserver
+The first time you run `migrate`, multiple migrations will run.
+This is normal - they create the initial vegetable data automatically.
