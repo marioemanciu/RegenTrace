@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}Request received - RegenTrace{% endblock %}
+
+{% block content %}
+<h1>Thank you{% if name %}, {{ name }}{% endif %}</h1>
+<p>Your request for more information on {{ topic }} has been received.</p>
+
+{% if email %}
+    <p>We will contact you at {{ email }} shortly.</p>
+{% endif %}
+{% endblock %}

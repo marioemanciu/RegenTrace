@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Treasure{% endblock %}
+
+{% block content %}
+<div style="text-align: center; padding: 50px; background: gold; border-radius: 20px;">
+    <h1>🗝️ Hidden Treasure Found!</h1>
+    
+    <p>You discovered the secret at <code>/{{ a }}/{{ b }}/{{ c }}/</code></p>
+    
+    <p>Combined value: {{ total }}</p>
+    
+    <h2>{{ message }}</h2>
+    
+    <p><em>This creative page reveals fortunes based on your secret code!</em></p>
+</div>
+{% endblock %}
