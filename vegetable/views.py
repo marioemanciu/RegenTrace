@@ -4,10 +4,7 @@ from datetime import date, timedelta
 def vegetable(request):
     """Vegetable page with hardcoded data - NO DATABASE NEEDED"""
     
-    # ===========================================
-    # HARDCODED VEGETABLE DATA
-    # ===========================================
-    # You can easily add, remove, or edit vegetables here
+    # Hardcoded vegetables - add/edit/remove as needed
     vegetables = [
         {
             'name': 'Potato',
@@ -15,7 +12,7 @@ def vegetable(request):
             'farm_name': 'Glenmore Organic Farm',
             'farm_location': 'County Cork',
             'soil_carbon': 4.2,
-            'harvest_date': date.today(),  # Today
+            'harvest_date': date.today(),
             'waste': 8.5,
             'water': 15000,
             'pesticide_free': True,
@@ -28,7 +25,7 @@ def vegetable(request):
             'farm_name': 'Glenmore Organic Farm',
             'farm_location': 'County Cork',
             'soil_carbon': 3.8,
-            'harvest_date': date.today() - timedelta(days=2),  # 2 days ago
+            'harvest_date': date.today() - timedelta(days=2),
             'waste': 6.2,
             'water': 12000,
             'pesticide_free': True,
@@ -41,7 +38,7 @@ def vegetable(request):
             'farm_name': 'Glenmore Organic Farm',
             'farm_location': 'County Cork',
             'soil_carbon': 5.1,
-            'harvest_date': date.today() - timedelta(days=3),  # 3 days ago
+            'harvest_date': date.today() - timedelta(days=3),
             'waste': 7.8,
             'water': 9000,
             'pesticide_free': True,
@@ -54,54 +51,19 @@ def vegetable(request):
             'farm_name': 'Glenmore Organic Farm',
             'farm_location': 'County Cork',
             'soil_carbon': 4.5,
-            'harvest_date': date.today() - timedelta(days=1),  # Yesterday
+            'harvest_date': date.today() - timedelta(days=1),
             'waste': 9.1,
             'water': 18000,
             'pesticide_free': True,
             'pollinator_friendly': True,
             'compost': True,
         },
-        {
-            'name': 'Onion',
-            'variety': 'Red',
-            'farm_name': 'Glenmore Organic Farm',
-            'farm_location': 'County Cork',
-            'soil_carbon': 3.2,
-            'harvest_date': date.today() - timedelta(days=5),  # 5 days ago
-            'waste': 5.5,
-            'water': 8000,
-            'pesticide_free': True,
-            'pollinator_friendly': True,
-            'compost': True,
-        },
-        {
-            'name': 'Pepper',
-            'variety': 'Bell',
-            'farm_name': 'Glenmore Organic Farm',
-            'farm_location': 'County Cork',
-            'soil_carbon': 4.0,
-            'harvest_date': date.today() - timedelta(days=4),  # 4 days ago
-            'waste': 7.2,
-            'water': 11000,
-            'pesticide_free': True,
-            'pollinator_friendly': True,
-            'compost': True,
-        },
     ]
     
-    # ===========================================
-    # CALCULATE STATISTICS
-    # ===========================================
-    today = date.today()
-    week_ago = today - timedelta(days=7)
+    # Calculate statistics
+    week_ago = date.today() - timedelta(days=7)
+    recent_count = sum(1 for v in vegetables if v['harvest_date'] >= week_ago)
     
-    # Count recent harvests (last 7 days)
-    recent_count = 0
-    for veg in vegetables:
-        if veg['harvest_date'] >= week_ago:
-            recent_count += 1
-    
-    # Prepare data for template
     context = {
         'vegetables': vegetables,
         'total_vegetables': len(vegetables),
