@@ -22,3 +22,8 @@ Chirag Sapakale - chirag.sapakale2@mail.dcu.ie - 38568 - Reader & Reviewer/Obser
 please use 'python manage.py migrate'command before you runserver
 The first time you run `migrate`, multiple migrations will run.
 This is normal - they create the initial vegetable data automatically.
+
+## Hidden Treasure Page
+
+Visit any URL like `http://127.0.0.1:8000/apple/42/banana/` (three alphanumeric parts separated by `/`) to discover a creative fortune-telling treasure page. Not in navigation!
+
