@@ -343,7 +343,7 @@
                     {% endif %}
                 </div>
                 
-                <p class="farm-name">Farm: {{ veg.farm.name }} • {{ veg.farm.location }}</p>
+                <p class="farm-name">Farm: {{ veg.farm_name }} • {{ veg.farm_location }}</p>
                 
                 <div class="details-grid">
                     <div class="detail-item">
@@ -352,15 +352,15 @@
                     </div>
                     <div class="detail-item">
                         <div class="detail-label">Soil Carbon</div>
-                        <div class="detail-value">{{ veg.soil_carbon_level }}%</div>
+                        <div class="detail-value">{{ veg.soil_carbon }}%</div>
                     </div>
                     <div class="detail-item">
                         <div class="detail-label">Waste</div>
-                        <div class="detail-value">{{ veg.waste_percentage }}%</div>
+                        <div class="detail-value">{{ veg.waste }}%</div>
                     </div>
                     <div class="detail-item">
                         <div class="detail-label">Water Use</div>
-                        <div class="detail-value">{{ veg.water_usage_liters }}L</div>
+                        <div class="detail-value">{{ veg.water }}L</div>
                     </div>
                 </div>
                 
