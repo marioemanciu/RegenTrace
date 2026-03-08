@@ -1,0 +1,287 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}🥛 Dairy Traceability{% endblock %}
+
+{% block content %}
+<body class="dairy-no-nav">
+<style>
+body.dairy-no-nav nav,
+body.dairy-no-nav header,
+body.dairy-no-nav .navbar,
+body.dairy-no-nav .main-nav,
+body.dairy-no-nav ul[class*="nav"] {
+    display: none !important;
+}
+
+.dairy-hero-section {
+    background: linear-gradient(135deg, #f7f1e3 0%, #d6eaf8 50%, #aed6f1 100%);
+    color: #5d4037;
+    padding: 4rem 2rem;
+    text-align: center;
+    border-radius: 20px;
+    margin-bottom: 3rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.dairy-hero-section::before {
+    content: '🥛';
+    position: absolute;
+    font-size: 8rem;
+    opacity: 0.12;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.dairy-hero-section h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 2;
+}
+
+.dairy-hero-section p {
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+    color: #6d4c41;
+}
+
+.hero-home-btn {
+    position: absolute;
+    top: 1.5rem;
+    left: 2rem;
+    background: linear-gradient(135deg, rgba(255,255,255,0.35), rgba(255,255,255,0.2));
+    color: #5d4037;
+    padding: 0.75rem 1.5rem;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.4);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.hero-home-btn:hover {
+    background: rgba(255,255,255,0.55);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.16);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+    margin: 3rem 0;
+}
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.96);
+    padding: 2.5rem 2rem;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 12px 40px rgba(93, 173, 226, 0.12);
+    border: 1px solid rgba(93, 173, 226, 0.18);
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 60px rgba(93, 173, 226, 0.18);
+}
+
+.stat-number {
+    font-size: 3rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #5dade2, #8d6e63);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    color: #6b7280;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+}
+
+.product-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    border: 1px solid #e5e7eb;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 24px 80px rgba(0,0,0,0.12);
+}
+
+.product-badge {
+    display: inline-block;
+    background: #e3f2fd;
+    color: #1565c0;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.product-title {
+    color: #4e342e;
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.product-subtitle {
+    color: #6b7280;
+    margin-bottom: 1rem;
+}
+
+.product-details {
+    display: grid;
+    gap: 0.6rem;
+    color: #374151;
+    margin-top: 1rem;
+}
+
+.snapshot-box {
+    margin-top: 1.25rem;
+    background: linear-gradient(135deg, #fffdf7, #f8fbff);
+    border: 1px solid #dbeafe;
+    padding: 1rem;
+    border-radius: 12px;
+}
+
+.snapshot-box h4 {
+    margin: 0 0 0.75rem 0;
+    color: #6d4c41;
+}
+
+.snapshot-box ul {
+    margin: 0;
+    padding-left: 1.2rem;
+}
+
+.empty-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 16px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+}
+
+.info-section {
+    margin-top: 3rem;
+    background: white;
+    padding: 2rem;
+    border-radius: 20px;
+    border-left: 6px solid #8d6e63;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.06);
+}
+
+.info-section h2 {
+    color: #5d4037;
+    margin-top: 0;
+}
+
+.info-section ul {
+    margin: 0.75rem 0 0 1.2rem;
+    color: #374151;
+}
+
+@media (max-width: 768px) {
+    .dairy-hero-section {
+        padding: 2.5rem 1.5rem;
+    }
+
+    .dairy-hero-section h1 {
+        font-size: 2rem;
+    }
+}
+</style>
+
+<section class="dairy-hero-section">
+    <a href="/" class="hero-home-btn">🏠</a>
+    <h1>Dairy Traceability</h1>
+    <p>Explore regenerative dairy products across Ireland, with carbon intensity insights, farm linkage, and sustainability indicators.</p>
+</section>
+
+<section class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-number">{{ avg_carbon|floatformat:2 }}</div>
+        <div class="stat-label">Average Carbon (kgCO₂e/kg)</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ dairy_products|length }}</div>
+        <div class="stat-label">Tracked Dairy Products</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">100%</div>
+        <div class="stat-label">Traceability Ready</div>
+    </div>
+</section>
+
+{% if dairy_products %}
+<section class="products-grid">
+    {% for p in dairy_products %}
+    <div class="product-card">
+        <div class="product-badge">Dairy</div>
+        <h3 class="product-title">
+            {% if p.qr_code %}{{ p.qr_code }}{% else %}Dairy Product #{{ p.id }}{% endif %}
+        </h3>
+        <div class="product-subtitle"><strong>Type:</strong> {{ p.type }}</div>
+
+        <div class="product-details">
+            <div><strong>Carbon:</strong> {{ p.carbon_kg }} kgCO₂e/kg</div>
+            <div><strong>Farm:</strong> {{ p.farm }}</div>
+            <div><strong>Biodiversity metric:</strong> {{ p.biodiversity_metric }}</div>
+            <div><strong>Shelf life:</strong> {{ p.shelf_life_days }} days</div>
+            <div><strong>Grass-fed:</strong> {{ p.grass_fed|yesno:"Yes,No" }}</div>
+            <div><strong>Free-range:</strong> {{ p.free_range|yesno:"Yes,No" }}</div>
+        </div>
+
+        <div class="snapshot-box">
+            <h4>Traceability Snapshot</h4>
+            <ul>
+                {% if p.qr_code %}<li><strong>QR code:</strong> {{ p.qr_code }}</li>{% endif %}
+                <li><strong>Shelf life:</strong> {{ p.shelf_life_days }} days</li>
+                <li><strong>Carbon:</strong> {{ p.carbon_kg }} kgCO₂e/kg</li>
+            </ul>
+        </div>
+    </div>
+    {% endfor %}
+</section>
+{% else %}
+<div class="empty-card">
+    <p style="margin: 0;">
+        No dairy products found. Add dairy items in the admin panel and make sure the product <strong>type</strong> is set to <strong>dairy</strong>.
+    </p>
+</div>
+{% endif %}
+
+<section class="info-section">
+    <h2>How this supports regenerative dairy</h2>
+    <ul>
+        <li><strong>Carbon tracking:</strong> shows carbon intensity for each dairy product.</li>
+        <li><strong>Farm linkage:</strong> connects each product to its source farm for transparency.</li>
+        <li><strong>Sustainability indicators:</strong> highlights biodiversity, grazing, and welfare-related metrics.</li>
+    </ul>
+</section>
+</body>
+{% endblock %}

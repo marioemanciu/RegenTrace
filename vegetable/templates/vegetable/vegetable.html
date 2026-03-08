@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vegetable Traceability | RegenTrace</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #2c3e50;
+        }
+        
+        /* Home button */
+        .home-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: #2e7d32;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: background 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .home-button:hover {
+            background: #1b5e20;
+        }
+        
+        .home-button::before {
+            content: "🏠 ";
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%);
+            color: white;
+            padding: 3rem 5%;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            padding: 2rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .stat-card h3 {
+            color: #2e7d32;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #1b5e20;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .vegetable-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            padding: 2rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .vegetable-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .vegetable-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        /* FIXED IMAGE STYLES - Preserves original formatting like potato */
+        .card-image {
+            width: 100%;
+            background: #e8f5e8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            margin: 0;
+            line-height: 0;
+        }
+        
+        .card-image img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+        
+        .no-image {
+            font-size: 4rem;
+            padding: 30px 0;
+            text-align: center;
+            color: #2e7d32;
+            width: 100%;
+        }
+        
+        .card-content {
+            padding: 1.5rem;
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+        
+        .card-header h2 {
+            color: #1b5e20;
+            font-size: 1.3rem;
+        }
+        
+        .recent-badge {
+            background: #ffc107;
+            color: #1b5e20;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .farm-name {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px dashed #ddd;
+        }
+        
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .detail-item {
+            text-align: center;
+            padding: 0.5rem;
+            background: #f5f5f5;
+            border-radius: 8px;
+        }
+        
+        .detail-label {
+            font-size: 0.8rem;
+            color: #666;
+        }
+        
+        .detail-value {
+            font-weight: bold;
+            color: #2e7d32;
+        }
+        
+        .badges {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+        
+        .badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .badge.organic {
+            background: #c8e6c9;
+            color: #2e7d32;
+        }
+        
+        .badge.pollinator {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+        
+        .harvest-date {
+            margin-top: 1rem;
+            color: #666;
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: white;
+            border-radius: 15px;
+            margin: 2rem 5%;
+            grid-column: 1 / -1;
+        }
+        
+        .empty-state h2 {
+            color: #2e7d32;
+            margin-bottom: 1rem;
+        }
+        
+        .empty-state p {
+            color: #666;
+            margin-bottom: 2rem;
+        }
+        
+        .vegetable-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        
+        footer {
+            background: #1b5e20;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- HOME BUTTON -->
+    <a href="/" class="home-button">Home</a>
+    
+    <div class="header">
+        <h1>🌱 Vegetable Traceability</h1>
+        <p>Track regeneratively grown vegetables from Irish farms to your table</p>
+    </div>
+    
+    <div class="stats-container">
+        <div class="stat-card">
+            <h3>Total Vegetables</h3>
+            <div class="stat-number">{{ total_vegetables }}</div>
+            <div class="stat-label">tracked varieties</div>
+        </div>
+        <div class="stat-card">
+            <h3>Recent Harvests</h3>
+            <div class="stat-number">{{ recent_harvests }}</div>
+            <div class="stat-label">last 7 days</div>
+        </div>
+        <div class="stat-card">
+            <h3>Active Farms</h3>
+            <div class="stat-number">{{ vegetables|length }}</div>
+            <div class="stat-label">growing regeneratively</div>
+        </div>
+    </div>
+    
+    <div class="vegetable-grid">
+        {% for veg in vegetables %}
+        <div class="vegetable-card">
+            <!-- FIXED IMAGE SECTION - Preserves original image formatting -->
+            <div class="card-image">
+                {% load static %}
+                {% if veg.name == 'Potato' %}
+                    <img src="{% static 'vegetable/images/potato.jpg' %}" alt="Potato">
+                {% elif veg.name == 'Carrot' %}
+                    <img src="{% static 'vegetable/images/carrot.jpg' %}" alt="Carrot">
+                {% elif veg.name == 'Kale' %}
+                    <img src="{% static 'vegetable/images/kale.jpg' %}" alt="Kale">
+                {% elif veg.name == 'Cabbage' %}
+                    <img src="{% static 'vegetable/images/cabbage.jpg' %}" alt="Cabbage">
+                {% elif veg.name == 'Beetroot' %}
+                    <img src="{% static 'vegetable/images/beetroot.jpg' %}" alt="Beetroot">
+                {% elif veg.name == 'Tomato' %}
+                    <img src="{% static 'vegetable/images/tomato.jpg' %}" alt="Tomato">
+                {% elif veg.name == 'Onion' %}
+                    <img src="{% static 'vegetable/images/onion.jpg' %}" alt="Onion">
+                {% elif veg.name == 'Pepper' %}
+                    <img src="{% static 'vegetable/images/pepper.jpg' %}" alt="Pepper">
+                {% elif veg.name == 'Lettuce' %}
+                    <img src="{% static 'vegetable/images/lettuce.jpg' %}" alt="Lettuce">
+                {% elif veg.name == 'Spinach' %}
+                    <img src="{% static 'vegetable/images/spinach.jpg' %}" alt="Spinach">
+                {% else %}
+                    <div class="no-image">
+                        {% if veg.name == 'Potato' %}🥔
+                        {% elif veg.name == 'Carrot' %}🥕
+                        {% elif veg.name == 'Kale' %}🥬
+                        {% elif veg.name == 'Cabbage' %}🥬
+                        {% elif veg.name == 'Beetroot' %}🟣
+                        {% elif veg.name == 'Tomato' %}🍅
+                        {% elif veg.name == 'Onion' %}🧅
+                        {% elif veg.name == 'Pepper' %}🫑
+                        {% elif veg.name == 'Lettuce' %}🥬
+                        {% elif veg.name == 'Spinach' %}🥬
+                        {% else %}🥗
+                        {% endif %}
+                    </div>
+                {% endif %}
+            </div>
+            
+            <div class="card-content">
+                <div class="card-header">
+                    <h2>{{ veg.name }} - {{ veg.variety }}</h2>
+                    {% if veg.is_recent_harvest %}
+                        <span class="recent-badge">✨ Fresh Harvest</span>
+                    {% endif %}
+                </div>
+                
+                <p class="farm-name">Farm: {{ veg.farm_name }} • {{ veg.farm_location }}</p>
+                
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <div class="detail-label">Harvest</div>
+                        <div class="detail-value">{{ veg.harvest_date|date:"M d" }}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Soil Carbon</div>
+                        <div class="detail-value">{{ veg.soil_carbon }}%</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Waste</div>
+                        <div class="detail-value">{{ veg.waste }}%</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Water Use</div>
+                        <div class="detail-value">{{ veg.water }}L</div>
+                    </div>
+                </div>
+                
+                <div class="badges">
+                    {% if veg.pesticide_free %}
+                        <span class="badge organic">🌱 Pesticide Free</span>
+                    {% endif %}
+                    {% if veg.pollinator_friendly %}
+                        <span class="badge pollinator">🐝 Pollinator Friendly</span>
+                    {% endif %}
+                    {% if veg.compost_used %}
+                        <span class="badge organic">♻️ Compost Used</span>
+                    {% endif %}
+                </div>
+                
+                <p class="harvest-date">
+                    Harvested: {{ veg.harvest_date|date:"F j, Y" }}
+                </p>
+            </div>
+        </div>
+        {% empty %}
+        <div class="empty-state">
+            <div class="vegetable-icon">🌱</div>
+            <h2>Fresh vegetables coming soon!</h2>
+            <p>Our regenerative farmers are currently harvesting the season's best.</p>
+            <p style="font-style: italic; color: #2e7d32;">Check back next week for fresh arrivals!</p>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <footer>
+        <p>© 2026 RegenTrace Network - Supporting Ireland's Regenerative Agriculture</p>
+    </footer>
+</body>
+</html>

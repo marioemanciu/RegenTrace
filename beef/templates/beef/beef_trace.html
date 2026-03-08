@@ -1,0 +1,401 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}🥩 Ireland's Top Beef Farms{% endblock %}
+{% block content %}
+<body class="beef-no-nav">
+<style>
+
+body.beef-no-nav nav,
+body.beef-no-nav header,
+body.beef-no-nav .navbar,
+body.beef-no-nav .main-nav,
+body.beef-no-nav ul[class*="nav"] {
+    display: none !important;
+}
+
+
+.beef-hero-section {
+    background: linear-gradient(135deg, #8b4513 0%, #a0522d 50%, #d2691e 100%);
+    color: white;
+    padding: 4rem 2rem;
+    text-align: center;
+    border-radius: 20px;
+    margin-bottom: 3rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.beef-hero-section::before {
+    content: '🥩';
+    position: absolute;
+    font-size: 8rem;
+    opacity: 0.1;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.beef-hero-section h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 2;
+}
+
+.beef-hero-section p {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+/* Dual Search - Enhanced Vegetable Style */
+.dual-search-section {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 2.5rem;
+    border-radius: 20px;
+    margin-bottom: 3rem;
+    box-shadow: 0 12px 40px rgba(139, 69, 19, 0.15);
+}
+
+.search-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.search-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    border: 2px solid;
+    transition: all 0.3s ease;
+}
+
+.beef-search {
+    border-color: #8b4513;
+}
+
+.farm-search {
+    border-color: #a0522d;
+}
+
+.search-card h3 {
+    margin-bottom: 1.5rem;
+    color: #1f2937;
+    text-align: center;
+}
+
+.search-input {
+    width: 100%;
+    padding: 1rem;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    box-sizing: border-box;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: #8b4513;
+    box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.1);
+}
+
+.search-btn {
+    width: 100%;
+    padding: 1rem;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.beef-btn {
+    background: linear-gradient(135deg, #8b4513, #a0522d);
+    color: white;
+}
+
+.farm-btn {
+    background: linear-gradient(135deg, #a0522d, #d2691e);
+    color: white;
+}
+
+.search-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(139, 69, 19, 0.3);
+}
+
+.search-result {
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, #fff7ed, #fed7aa);
+    border-radius: 12px;
+    border-left: 4px solid #8b4513;
+}
+
+.product-badges {
+    margin-top: 1rem;
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.badge {
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.green-check {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+.red-x {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+/* Stats Grid like Vegetable */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+    margin: 3rem 0;
+}
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 2.5rem 2rem;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 12px 40px rgba(139, 69, 19, 0.15);
+    border: 1px solid rgba(139, 69, 19, 0.2);
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 60px rgba(139, 69, 19, 0.25);
+}
+
+.stat-number {
+    font-size: 3rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #8b4513, #a0522d);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    color: #6b7280;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+/* Farms Grid */
+.farms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.farm-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 1px solid #f3f4f6;
+}
+
+.farm-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 24px 80px rgba(0,0,0,0.15);
+}
+
+.farm-logo {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+}
+
+.farm-card h3 {
+    color: #1f2937;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.farm-location {
+    color: #8b4513;
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e5e7eb;
+}
+
+@media (max-width: 768px) {
+    .search-row {
+        grid-template-columns: 1fr;
+    }
+    .beef-hero-section {
+        padding: 2.5rem 1.5rem;
+    }
+}
+
+.hero-home-btn {
+    position: absolute;
+    top: 1.5rem;
+    left: 2rem;
+    background: linear-gradient(135deg, rgba(255,255,255,0.25), rgba(255,255,255,0.15));
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.3);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.hero-home-btn:hover {
+    background: rgba(255,255,255,0.35);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+
+</style>
+
+<!-- 1. Vegetable-style Hero (TOP) -->
+<section class="beef-hero-section">
+    <a href="/" class="hero-home-btn">🏠</a> <!-- Home icon only -->
+    <h1>Ireland's Top Regenerative Beef Farms</h1>
+    <p>Discover sustainable beef producers leading the way in Ireland</p>
+</section>
+
+
+<!-- 2. Stats Grid -->
+<section class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-number">500k+</div>
+        <div class="stat-label">Cattle Tracked</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">6</div>
+        <div class="stat-label">Active Farms</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">1M</div>
+        <div class="stat-label">Recent Harvests</div>
+    </div>
+</section>
+
+<!-- 3. Farms Grid (MIDDLE) -->
+<section class="farms-grid">
+    <div class="farm-card">
+        <div class="farm-logo">🏭</div>
+        <h3>Dawn Meats</h3>
+        <p>Industry leader in sustainable beef processing. 63% emissions reduction, 100% renewable energy, supports regenerative farm partners nationwide.</p>
+        <div class="farm-location">Waterford, Ireland</div>
+    </div>
+        <div class="farm-card">
+        <div class="farm-logo">🌿</div>
+        <h3>Lough Owel Organic Farm</h3>
+        <p>100% organic, grass-fed Aberdeen Angus beef on shores of Lough Owel. Chemical-free, highest animal welfare standards.</p>
+        <div class="farm-location">Co. Westmeath</div>
+    </div>
+
+    <div class="farm-card">
+        <div class="farm-logo">🐄</div>
+        <h3>Donabate Dexter Farm</h3>
+        <p>Free-range Dexter beef, pork, lamb. Ethical, organic methods on former Turvey Golf Club lands. Local community focus.</p>
+        <div class="farm-location">Co. Dublin</div>
+    </div>
+
+    <div class="farm-card">
+        <div class="farm-logo">🥩</div>
+        <h3>Finnow Farm</h3>
+        <p>Premium Irish Wagyu beef specialists. Grass-fed, organic certified, third-generation family farm in scenic Cork mountains.</p>
+        <div class="farm-location">Co. Cork</div>
+    </div>
+
+    <div class="farm-card">
+        <div class="farm-logo">🐮</div>
+        <h3>Blackcastle Farm</h3>
+        <p>Purebred Irish Piedmontese beef. Family farm prioritizing sustainable practices and premium genetics.</p>
+        <div class="farm-location">Heart of Ireland</div>
+    </div>
+    <div class="farm-card">
+        <div class="farm-logo">🌱</div>
+        <h3>Lúnasa Farm</h3>
+        <p>Organic family farm in Co. Clare raising 100% grass-fed and finished beef using holistic planned grazing and regenerative practices.</p>
+        <div class="farm-location">Co. Clare, Ireland</div>
+    </div>
+</section>
+
+<!--Trace Functions-->
+<section id="trace" class="dual-search-section">
+    <div class="container">
+        <div class="search-row">
+            <div class="search-card beef-search">
+                <h3>🥩 Trace Beef</h3>
+                <form method="GET" id="beef-form">
+                    <input type="text" name="qr" placeholder="e.g Dawn Meats" value="{{ request.GET.qr|default:'' }}" class="search-input">
+                    <button type="submit" class="search-btn beef-btn">🔍 Trace</button>
+                </form>
+                {% if request.GET.qr and product %}
+                    <div class="search-result">
+                        <strong>{{ product.farm }}</strong> | {{ product.carbon_kg }}kg Carbon emissions
+                        <div class="product-badges">
+                            <span class="badge {% if product.grass_fed %}green-check{% else %}red-x{% endif %}">
+                                {{ product.grass_fed|yesno:"✅ Grass Fed,❌ Not Grass Fed" }}
+                            </span>
+                            <span class="badge {% if product.free_range %}green-check{% else %}red-x{% endif %}">
+                                {{ product.free_range|yesno:"✅ Free Range,❌ Not Free Range" }}
+                            </span>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="search-card farm-search">
+                <h3>🏭 Trace Farm</h3>
+                <form method="GET" id="farm-form">
+                    <input type="text" name="farm" placeholder="e.g Dawn Meats" value="{{ request.GET.farm|default:'' }}" class="search-input">
+                    <button type="submit" class="search-btn farm-btn">🔍 Trace</button>
+                </form>
+                {% if request.GET.farm and traced_farm %}
+                    <div class="search-result">
+                        <strong>{{ traced_farm.regen_score }}/10</strong> {{ traced_farm.name }}
+                        <br><small>Location: {{ traced_farm.location }}</small>
+                        <br><small>Traceability: {{ traced_farm.traceability }}</small>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<script>
+document.getElementById('trace')?.scrollIntoView({behavior: 'smooth', block: 'center'});
+</script>
+</body>
+
+{% endblock %}
