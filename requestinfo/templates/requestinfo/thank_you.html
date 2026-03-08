@@ -3,10 +3,133 @@
 {% block title %}Request received - RegenTrace{% endblock %}
 
 {% block content %}
-<h1>Thank you{% if name %}, {{ name }}{% endif %}</h1>
-<p>Your request for more information on {{ topic }} has been received.</p>
+<style>
+.thank-you-container {
+    max-width: 550px;
+    margin: 3rem auto;
+    padding: 0 1rem;
+    text-align: center;
+}
 
-{% if email %}
-    <p>We will contact you at {{ email }} shortly.</p>
-{% endif %}
+.thank-you-card {
+    background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+    padding: 3.5rem 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 12px 40px rgba(16, 185, 129, 0.2);
+    animation: slideInUp 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.checkmark {
+    font-size: 4.5rem;
+    background: linear-gradient(135deg, #10b981, #059669);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1.5rem;
+    animation: bounceIn 0.8s ease-out;
+}
+
+.thank-you-card h1 {
+    font-size: 2.5rem;
+    background: linear-gradient(135deg, #065f46, #047857);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.name-highlight {
+    color: #065f46;
+    font-weight: 700;
+}
+
+.topic-highlight {
+    background: rgba(16, 185, 129, 0.15);
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    color: #065f46;
+    font-weight: 600;
+}
+
+.contact-info {
+    color: #059669;
+    font-size: 1.15rem;
+    margin: 1.5rem 0;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 12px;
+    border-left: 4px solid #10b981;
+}
+
+.home-btn {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    padding: 1rem 2.5rem;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+    margin-top: 1.5rem;
+}
+
+.home-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+@media (max-width: 768px) {
+    .thank-you-card {
+        padding: 2.5rem 2rem;
+        margin: 1rem;
+    }
+    
+    .checkmark {
+        font-size: 3.5rem;
+    }
+}
+</style>
+
+<div class="thank-you-container">
+    <div class="thank-you-card">
+        <div class="checkmark">✅</div>
+        
+        <h1>Thank you{% if name %}, <span class="name-highlight">{{ name }}</span>{% endif %}!</h1>
+        
+        <p style="font-size: 1.2rem; color: #374151; margin-bottom: 2rem;">
+            Your request for more information on <span class="topic-highlight">{{ topic }}</span> has been received.
+        </p>
+        
+        {% if email %}
+            <div class="contact-info">
+                📧 We'll contact you at <strong>{{ email }}</strong> within 2 business days.
+            </div>
+        {% endif %}
+        <a href="/" class="home-btn">← Return to Home</a>
+
+    </div>
+</div>
 {% endblock %}
