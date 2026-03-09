@@ -1,12 +1,191 @@
 {% extends 'base.html' %}
-{% block title %}Home - RegenTrace{% endblock %}
+{% block title %}RegenTrace - Ireland's Regenerative Food Tracker{% endblock %}
 {% block content %}
-<div class="hero-section">
-    <h1>RegenTrace</h1>
-    <p>Hero intro to regenerative agriculture tracking. Soil health teaser.</p>
-    <button>Explore Soil Nav</button>
-</div>
-<div style="text-align: center; margin-top: 40px;">
-    <p>Soil health navigation features coming soon.</p>
-</div>
+{% load static %}
+
+<style>
+
+.home-hero {
+    background: 
+        linear-gradient(rgba(30, 58, 47, 0.75), rgba(21, 128, 61, 0.6)),
+        url('{% static "landing/hero-image.png" %}') center/cover no-repeat fixed;
+    background-size: cover;
+    background-position: center 20%;
+    color: white;
+    padding: 140px 20px 100px;
+    text-align: center;
+    position: relative;
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-content { 
+    background: rgba(0,0,0,0.4); 
+    padding: 40px 30px; 
+    border-radius: 24px; 
+    backdrop-filter: blur(10px);
+    max-width: 700px;
+    z-index: 2;
+    position: relative;
+}
+
+.hero-title span {
+     color: #22c55e; 
+    }
+
+.hero-subtitle {
+     font-size: 1.3rem; max-width: 600px; margin: 0 auto 30px; 
+    }
+
+.hero-stats { 
+    display: flex; gap: 2rem; justify-content: center; 
+    font-size: 1.1rem; opacity: 0.9; margin-bottom: 40px; 
+}
+
+.hero-ctas {
+     display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; 
+    }
+
+.cta-primary { 
+    background: #22c55e; color: white; padding: 16px 32px; 
+    border-radius: 50px; font-weight: 600; text-decoration: none;
+}
+.cta-secondary { 
+    border: 2px solid white; color: white; padding: 14px 30px; 
+    border-radius: 50px; text-decoration: none; 
+}
+
+.hero-badge {
+    position: absolute; top: 20px; right: 20px; 
+    background: #22c55e; color: white; padding: 8px 16px; 
+    border-radius: 25px; font-size: 0.9rem; font-weight: 600;
+}
+
+.farms-preview {
+     padding: 80px 20px; background: #f8fafc; 
+    }
+
+.section-title {
+     font-size: 2.8rem; text-align: center; margin-bottom: 60px; color: #1e293b; 
+    }
+
+.farm-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+    gap: 30px; max-width: 1200px; margin: 0 auto;
+}
+
+.farm-card {
+    background: white; padding: 40px 25px; border-radius: 24px; 
+    text-decoration: none; color: #1f2937; box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+    transition: all 0.4s; text-align: center; height: 220px; display: flex; flex-direction: column; justify-content: space-between;
+}
+
+.farm-card:hover {
+     transform: translateY(-12px); box-shadow: 0 30px 80px rgba(0,0,0,0.15); 
+    }
+
+.farm-card.beef {
+     border-top: 6px solid #8b4513; 
+    }
+
+.farm-card.dairy {
+     border-top: 6px solid #f59e0b; 
+    }
+
+.farm-card.veg {
+     border-top: 6px solid #10b981; 
+    }
+
+.farm-card.grain {
+     border-top: 6px solid #eab308; 
+    }
+
+.farm-icon {
+     font-size: 4rem; margin-bottom: 20px; 
+    }
+
+.farm-card h3 {
+     font-size: 1.6rem; margin: 0 0 12px; 
+    }
+
+.badges {
+     display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; 
+    }
+
+.badge { 
+    background: #ecfdf5; color: #166534; padding: 6px 12px; 
+    border-radius: 20px; font-size: 0.85rem; font-weight: 600;
+}
+
+.home-cta {
+     padding: 80px 20px; text-align: center; background: #f1f5f9; 
+    }
+
+.cta-large {
+     background: linear-gradient(135deg, #22c55e, #16a34a); color: white; padding: 20px 50px; font-size: 1.3rem; border-radius: 50px; font-weight: 600; text-decoration: none; display: inline-block; 
+    }
+
+.home-footer {
+     padding: 40px 20px; text-align: center; background: #1e293b; color: white; 
+    }
+
+.home-footer a {
+     color: #22c55e; margin: 0 15px; text-decoration: none; 
+    }
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 30px;
+    color: #94a3b8;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 768px) { .farm-grid { grid-template-columns: 1fr; } }
+
+
+</style>
+
+<section class="home-hero">
+    <div class="hero-content">
+        <h1 class="hero-title">Regen<span>Trace</span></h1>
+        <p class="hero-subtitle">Ireland's regenerative agriculture tracker—soil health, carbon metrics, farm transparency.</p>
+        <div class="hero-ctas">
+            <a href="#sections" class="cta-primary">Explore Farms</a>
+        </div>
+    </div>
+</section>
+
+<section id="sections" class="farms-preview">
+    <h2 class="section-title">Irish Regen Leaders</h2>
+    <div class="farm-grid">
+        <a href="/beef/trace/" class="farm-card beef">
+            <div class="farm-icon">🥩</div>
+            <h3>Beef</h3>
+
+        </a>
+        <a href="/dairy/" class="farm-card dairy">
+            <div class="farm-icon">🧀</div>
+            <h3>Dairy</h3>
+        </a>
+        <a href="/vegetable/" class="farm-card veg">
+            <div class="farm-icon">🥬</div>
+            <h3>Vegetables</h3>
+        </a>
+        <a href="/grain/" class="farm-card grain">
+            <div class="farm-icon">🌾</div>
+            <h3>Grains</h3>
+        </a>
+    </div>
+</section>
+
+
+<footer class="home-footer">
+    <a href="/about/">Team</a>
+</footer>
+
+<div class="footer-bottom">
+        <p>© 2026 A132 CSC1025. All rights reserved.</p>
+    </div>
 {% endblock %}

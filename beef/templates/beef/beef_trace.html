@@ -50,7 +50,6 @@ body.beef-no-nav ul[class*="nav"] {
     z-index: 2;
 }
 
-/* Dual Search - Enhanced Vegetable Style */
 .dual-search-section {
     background: rgba(255, 255, 255, 0.95);
     padding: 2.5rem;
@@ -166,7 +165,6 @@ body.beef-no-nav ul[class*="nav"] {
     border: 1px solid #fecaca;
 }
 
-/* Stats Grid like Vegetable */
 .stats-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -204,7 +202,6 @@ body.beef-no-nav ul[class*="nav"] {
     font-weight: 500;
 }
 
-/* Farms Grid */
 .farms-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -280,17 +277,25 @@ body.beef-no-nav ul[class*="nav"] {
 }
 
 
+footer {
+     background: #8b4513;
+     color: white;
+     text-align: center;
+     padding: 2rem;
+     margin-top: 3rem;
+     font-weight: bold;
+}
+
 </style>
 
-<!-- 1. Vegetable-style Hero (TOP) -->
+
 <section class="beef-hero-section">
-    <a href="/" class="hero-home-btn">🏠</a> <!-- Home icon only -->
+    <a href="/" class="hero-home-btn">🏠</a> 
     <h1>Ireland's Top Regenerative Beef Farms</h1>
     <p>Discover sustainable beef producers leading the way in Ireland</p>
 </section>
 
 
-<!-- 2. Stats Grid -->
 <section class="stats-grid">
     <div class="stat-card">
         <div class="stat-number">500k+</div>
@@ -306,7 +311,6 @@ body.beef-no-nav ul[class*="nav"] {
     </div>
 </section>
 
-<!-- 3. Farms Grid (MIDDLE) -->
 <section class="farms-grid">
     <div class="farm-card">
         <div class="farm-logo">🏭</div>
@@ -393,9 +397,38 @@ body.beef-no-nav ul[class*="nav"] {
 </section>
 
 
+
+<!--Js to save users position after trace functions-->
 <script>
-document.getElementById('trace')?.scrollIntoView({behavior: 'smooth', block: 'center'});
+document.addEventListener('DOMContentLoaded', function() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const isTrace = urlParams.has('qr') || urlParams.has('farm');
+    
+    if (isTrace) {
+        const savedPos = sessionStorage.getItem('beefScrollPos');
+        if (savedPos) {
+            window.scrollTo(0, parseInt(savedPos));
+            sessionStorage.removeItem('beefScrollPos');
+        }
+    } else {
+        window.scrollTo(0, 0);
+        sessionStorage.removeItem('beefScrollPos');
+    }
+    
+    // Always save scroll before form submit
+    const forms = document.querySelectorAll('#beef-form, #farm-form');
+    forms.forEach(form => {
+        form.addEventListener('submit', function() {
+            sessionStorage.setItem('beefScrollPos', window.pageYOffset);
+        });
+    });
+});
 </script>
+
+
 </body>
 
+<footer>
+        <p>© 2026 A132 CSC1025. All rights reserved.</p>
+</footer>
 {% endblock %}

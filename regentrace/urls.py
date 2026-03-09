@@ -30,6 +30,7 @@ urlpatterns = [
     path('vegetable/', include('vegetable.urls', namespace='vegetable')),
     path('grain/', include('grain.urls', namespace='grain')),
     path('request-info/', include('requestinfo.urls')),
+    path('references/', include('references.urls')),
     path('<str:a>/<str:b>/<str:c>/', views.hidden_treasure),
 
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

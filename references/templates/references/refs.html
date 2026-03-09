@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}References{% endblock %}
+{% block content %}
+
+<style>
+.refs ol { padding-left: 20px; font-size: 0.95em; line-height: 1.7; }
+.refs ol li { margin-bottom: 12px; }
+</style>
+
+<div class="page refs">
+    <header>
+        <h1>References</h1>
+        <p>All sources used</p>
+    </header>
+    <ol>
+        {% for source in sources %}
+        <li>{{ source }}</li>
+        {% endfor %}
+    </ol>
+</div>
+{% endblock %}

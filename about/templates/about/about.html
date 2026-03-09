@@ -1,11 +1,75 @@
 {% extends 'base.html' %}
 {% block title %}About - RegenTrace{% endblock %}
 {% block content %}
-<h2>Regen Agent Profile</h2>
-<div style="display: flex; gap: 20px;">
-    <div style="flex: 1;"><img src="https://via.placeholder.com/300?text=Agent+Photo" alt="Agent" style="width: 100%; border-radius: 10px;"></div>
-    <div style="flex: 2;">
-        <p>Soil health, biodiversity, groups. Ireland, focus, metrics embed.</p>
-    </div>
+<style>
+    
+.about-page { max-width: 800px; margin: 0 auto; padding: 40px; }
+.author-list { list-style: none; padding: 0; }
+.author-list li { 
+    background: #f8f9fa; padding: 15px; margin: 10px 0; 
+    border-left: 4px solid #228B22; border-radius: 5px;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 30px;
+    color: #94a3b8;
+    font-size: 0.9rem;
+}
+
+.home-footer {
+     padding: 40px 20px; text-align: center; background: #1e293b; color: white; 
+    }
+
+.home-footer a {
+     color: #22c55e; margin: 0 15px; text-decoration: none; 
+    }
+
+</style>
+<div class="about-page">
+    <h1>About RegenTrace</h1>
+    
+    <section class="team">
+        <h2>Our Team</h2>
+        <ul class="author-list">
+            {% for author in authors %}
+            <li>
+                <strong>{{ author.name }}</strong> ({{ author.role }})<br>
+                <small>{{ author.contributions }}</small>
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+    
+    <section class="roles">
+        <h3>Key Roles</h3>
+        <ul>
+            <li><strong>Scrum Master</strong>: Trello/GitLab coordination</li>
+            <li><strong>GitLab Manager</strong>: Branching/merges</li>
+            <li><strong>Database</strong>: Product/Farm models</li>
+            <li><strong>Views/Templates</strong>: Trace pages</li>
+            <li><strong>CSS/Styling</strong>: Landing + responsive</li>
+        </ul>
+    </section>
+    
+    <section class="tech-stack">
+        <h3>Tech Used</h3>
+        <ul>
+            <li>Django (function-based views)</li>
+            <li>SQLite + custom models (Product, Farm)</li>
+            <li>Pure CSS (no Bootstrap)</li>
+            <li>GitLab + Trello (agile)</li>
+        </ul>
+    </section>
 </div>
+
+<footer class="home-footer">
+    <a href="/references/">References</a> |
+    <a href="https://gitlab.computing.dcu.ie/mario.ciuciu2/2026-csc1025-group-project">GitLap Repo</a> |
+    <a href="https://trello.com/invite/b/69906df112844fcf75287653/ATTI0a02829cef8df4fe7e1aadbebc3ef46f1C8F9018/a132">Trello</a>
+</footer>
+
+<div class="footer-bottom">
+        <p>© 2026 A132 CSC1025. All rights reserved.</p>
+    </div>
 {% endblock %}

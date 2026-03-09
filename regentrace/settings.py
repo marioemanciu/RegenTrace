@@ -44,7 +44,8 @@ INSTALLED_APPS = [
     'vegetable',
     'grain',
     'core',
-    'requestinfo'
+    'requestinfo',
+    'references',
 ]
 
 
