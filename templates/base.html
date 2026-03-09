@@ -1,19 +1,76 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>{% block title %}RegenTrace{% endblock %}</title>
-    <style>
-        body { font-family: 'Arial', sans-serif; margin: 0; padding: 20px; background: #f8f9fa; color: #333; }
-        .hero-section { background: linear-gradient(135deg, #4CAF50, #2E7D32); color: white; padding: 80px 20px; text-align: center; border-radius: 10px; }
-        .hero-section h1 { font-size: 3rem; margin-bottom: 20px; }
-        nav { display: flex; justify-content: center; gap: 30px; margin: 30px 0; background: #e8f5e8; padding: 15px; border-radius: 8px; }
-        .nav-link { color: #2E7D32; text-decoration: none; font-weight: bold; padding: 10px 20px; border: 2px solid transparent; border-radius: 25px; transition: all 0.3s; }
-        .nav-link:hover { background: #4CAF50; color: white; border-color: #4CAF50; }
-        .container { max-width: 1200px; margin: 0 auto; }
-        button { background: #4CAF50; color: white; border: none; padding: 12px 24px; border-radius: 5px; cursor: pointer; }
-        button:hover { background: #45a049; }
-    </style>
+<meta charset="UTF-8">
+<title>{% block title %}RegenTrace{% endblock %}</title>
+<link rel="icon" type="image/png" href="{% static 'images/favicon.png' %}">
+<style>
+body { 
+    font-family: 'Arial', sans-serif; 
+    margin: 0; 
+    padding: 20px; 
+    background: #f8f9fa; color: #333; 
+}
+
+.hero-section {
+     background: linear-gradient(135deg, #4CAF50, #2E7D32); 
+     color: white; 
+     padding: 80px 20px; 
+     text-align: center; 
+     border-radius: 10px; 
+}
+        
+.hero-section h1 { 
+    font-size: 3rem; 
+    margin-bottom: 20px; 
+}
+
+nav { 
+    display: flex; 
+    justify-content: center; 
+    gap: 30px; margin: 30px 0; 
+    background: #e8f5e8; 
+    padding: 15px; 
+    border-radius: 8px; 
+}
+        
+.nav-link {
+     color: #2E7D32; 
+     text-decoration: none; 
+     font-weight: bold; 
+     padding: 10px 20px; 
+     border: 2px solid transparent; 
+     border-radius: 25px; 
+     transition: all 0.3s; 
+}
+
+.nav-link:hover {
+     background: #4CAF50; 
+     color: white; 
+     border-color: #4CAF50; 
+}
+
+.container { 
+    max-width: 1200px; 
+    margin: 0 auto; 
+}
+
+button {
+     background: #4CAF50; 
+     color: white; 
+     border: none; 
+     padding: 12px 24px; 
+     border-radius: 5px; 
+     cursor: pointer; 
+}
+
+button:hover {
+     background: #45a049; 
+}
+
+</style>
+
 </head>
 <body>
     <nav>

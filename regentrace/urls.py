@@ -18,11 +18,13 @@ from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
+from django.conf.urls import handler404
 from core import views
 
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('', include('core.urls')),
     path('', include('landing.urls')),
     path('about/', include('about.urls', namespace='about')),  
     path('beef/', include('beef.urls', namespace='beef')),
@@ -32,6 +34,7 @@ urlpatterns = [
     path('request-info/', include('requestinfo.urls')),
     path('references/', include('references.urls')),
     path('<str:a>/<str:b>/<str:c>/', views.hidden_treasure),
+    path('', views.page_not_found, name='catch_all')
 
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 

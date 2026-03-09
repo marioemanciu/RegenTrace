@@ -2,6 +2,7 @@
 {% block title %}RegenTrace - Ireland's Regenerative Food Tracker{% endblock %}
 {% block content %}
 {% load static %}
+<link rel="icon" type="image/png" href="{% static '/favicon.png' %}">
 
 <style>
 
@@ -127,20 +128,16 @@
      background: linear-gradient(135deg, #22c55e, #16a34a); color: white; padding: 20px 50px; font-size: 1.3rem; border-radius: 50px; font-weight: 600; text-decoration: none; display: inline-block; 
     }
 
-.home-footer {
-     padding: 40px 20px; text-align: center; background: #1e293b; color: white; 
-    }
-
-.home-footer a {
-     color: #22c55e; margin: 0 15px; text-decoration: none; 
-    }
-
-.footer-bottom {
-    text-align: center;
-    padding-top: 30px;
-    color: #94a3b8;
-    font-size: 0.9rem;
+footer {
+     background:#22c55e;
+     color: white;
+     text-align: center;
+     padding: 2rem;
+     margin-top: 3rem;
+     font-weight: bold;
 }
+
+
 
 @media (max-width: 768px) { .farm-grid { grid-template-columns: 1fr; } }
 
@@ -181,11 +178,9 @@
 </section>
 
 
-<footer class="home-footer">
-    <a href="/about/">Team</a>
+<footer class="footer">
+     <p>© 2026 A132 CSC1025. All rights reserved.</p>
 </footer>
 
-<div class="footer-bottom">
-        <p>© 2026 A132 CSC1025. All rights reserved.</p>
-    </div>
+
 {% endblock %}
