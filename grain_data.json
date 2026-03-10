@@ -1,0 +1,83 @@
+[
+{
+  "model": "grain.grainfarm",
+  "pk": 1,
+  "fields": {
+    "name": "Bobby & Denis Miller Farm",
+    "location": "Co. Laoise",
+    "award": "Grain Grower of the Year (2025)"
+  }
+},
+{
+  "model": "grain.grainfarm",
+  "pk": 2,
+  "fields": {
+    "name": "Clive & Lynn Bayley Farms",
+    "location": "Co. Carlow",
+    "award": "Tirlan Quality Grain Awards (Winter Roasting Barley)"
+  }
+},
+{
+  "model": "grain.grainfarm",
+  "pk": 3,
+  "fields": {
+    "name": "John and Colette Hosford Farms",
+    "location": "Co. Cork",
+    "award": "Tirlan Quality Grain Awards (Malting Barley)"
+  }
+},
+{
+  "model": "grain.grainfarm",
+  "pk": 4,
+  "fields": {
+    "name": "Rosnolvan Farm Partnership",
+    "location": "Co. Kildare",
+    "award": "Tirlan Quality Grain Awards (Premium Spring Barley)"
+  }
+},
+{
+  "model": "grain.grainfarm",
+  "pk": 5,
+  "fields": {
+    "name": "Kieran and Maureen O’Neill Farm",
+    "location": "Co. Waterford",
+    "award": "Tirlan Quality Grain Awards (Green Feed Barley)"
+  }
+},
+{
+  "model": "grain.grainfarm",
+  "pk": 6,
+  "fields": {
+    "name": "Hillfield Farm",
+    "location": "Co. Kildare",
+    "award": "Tirlan Quality Grain Awards (Dried Feed Grain)"
+  }
+},
+{
+  "model": "grain.grainfarm",
+  "pk": 7,
+  "fields": {
+    "name": "Ballycarroll Farm",
+    "location": "Co. Laoise",
+    "award": "Tirlan Quality Grain Awards (Seed Barley)"
+  }
+},
+{
+  "model": "grain.grainfarm",
+  "pk": 8,
+  "fields": {
+    "name": "Padraig Kehoe Farms",
+    "location": "Co. Wexford",
+    "award": "Tirlan Quality Grain Awards (Seed Wheat)"
+  }
+},
+{
+  "model": "grain.grainfarm",
+  "pk": 9,
+  "fields": {
+    "name": "Newtownadam Farm",
+    "location": "Co. Tipperary",
+    "award": "Tirlan Quality Grain Awards"
+  }
+}
+]
