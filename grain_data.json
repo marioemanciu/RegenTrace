@@ -39,7 +39,7 @@
   "model": "grain.grainfarm",
   "pk": 5,
   "fields": {
-    "name": "Kieran and Maureen O’Neill Farm",
+    "name": "Kieran and Maureen O'Neill Farm",
     "location": "Co. Waterford",
     "award": "Tirlan Quality Grain Awards (Green Feed Barley)"
   }
