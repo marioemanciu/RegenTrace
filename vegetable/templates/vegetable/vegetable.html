@@ -1,6 +1,8 @@
+{% load static %}
 <!DOCTYPE html>
 <html>
 <head>
+    <link rel="icon" type="image/png" href="{% static 'images/favicon.png' %}">
     <title>Vegetable Traceability | RegenTrace</title>
     <style>
         * {
@@ -117,7 +119,7 @@
             transform: translateY(-5px);
         }
         
-        /* FIXED IMAGE STYLES - Preserves original formatting like potato */
+        
         .card-image {
             width: 100%;
             background: #e8f5e8;
@@ -261,6 +263,7 @@
             text-align: center;
             padding: 2rem;
             margin-top: 3rem;
+            font-weight: bold;
         }
     </style>
 </head>
@@ -294,7 +297,6 @@
     <div class="vegetable-grid">
         {% for veg in vegetables %}
         <div class="vegetable-card">
-            <!-- FIXED IMAGE SECTION - Preserves original image formatting -->
             <div class="card-image">
                 {% load static %}
                 {% if veg.name == 'Potato' %}
@@ -392,7 +394,7 @@
     </div>
     
     <footer>
-        <p>© 2026 RegenTrace Network - Supporting Ireland's Regenerative Agriculture</p>
+        <p>© 2026 A132 CSC1025. All rights reserved.</p>
     </footer>
 </body>
 </html>

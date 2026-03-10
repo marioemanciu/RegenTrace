@@ -1,0 +1,72 @@
+[
+{
+  "model": "core.product",
+  "pk": 1,
+  "fields": {
+    "farm": 1,
+    "type": "dairy",
+    "grass_fed": true,
+    "free_range": true,
+    "carbon_kg": 1.12,
+    "biodiversity_metric": 78.0,
+    "shelf_life_days": 10,
+    "qr_code": "MILK-IR-2026-0042"
+  }
+},
+{
+  "model": "core.product",
+  "pk": 2,
+  "fields": {
+    "farm": 1,
+    "type": "dairy",
+    "grass_fed": true,
+    "free_range": false,
+    "carbon_kg": 0.95,
+    "biodiversity_metric": 72.0,
+    "shelf_life_days": 12,
+    "qr_code": "YOG-IR-2026-0188"
+  }
+},
+{
+  "model": "core.product",
+  "pk": 3,
+  "fields": {
+    "farm": 1,
+    "type": "dairy",
+    "grass_fed": true,
+    "free_range": true,
+    "carbon_kg": 1.3,
+    "biodiversity_metric": 80.0,
+    "shelf_life_days": 30,
+    "qr_code": "CHEESE-IR-2026-0210"
+  }
+},
+{
+  "model": "core.product",
+  "pk": 4,
+  "fields": {
+    "farm": 1,
+    "type": "dairy",
+    "grass_fed": true,
+    "free_range": false,
+    "carbon_kg": 1.05,
+    "biodiversity_metric": 74.0,
+    "shelf_life_days": 20,
+    "qr_code": "BUTTER-IR-2026-0315"
+  }
+},
+{
+  "model": "core.product",
+  "pk": 5,
+  "fields": {
+    "farm": 1,
+    "type": "dairy",
+    "grass_fed": true,
+    "free_range": true,
+    "carbon_kg": 1.18,
+    "biodiversity_metric": 76.0,
+    "shelf_life_days": 14,
+    "qr_code": "CREAM-IR-2026-0402"
+  }
+}
+]

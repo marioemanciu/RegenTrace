@@ -1,4 +1,196 @@
 {% extends 'base.html' %}
+{% load static %}
 {% block title %}Grain - RegenTrace{% endblock %}
 {% block content %}
-<h1>Grain Yield Impact</h1>
+<style>
+
+.page-title{
+        text-align :centre;
+        margin-top: 40px;
+        font-size:36px;
+}
+
+.farm-container{
+        display:grid;
+        grid-template-columns:repeat(3, 1fr);
+        gap: 30px;
+        padding: 40px;
+}
+
+.farm-box{
+        background:white;
+        border: 1px solid;
+        border-radius: 15px;
+        padding: 30px;
+        text-align:center;
+        box-shadow: 0 5px 10px rgb(136, 115, 105);
+        transition:0.3s;
+}
+
+.farm-box:hover {
+        transform:translateY(-6px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5)
+}
+
+
+.name{
+        font-size:22px;
+        font-weight:bold;
+        margin-bottom: 10px;
+}
+
+.location{
+        color:rgb(216, 195, 169);
+        font-weight:bold;
+        margin-bottom: 10px;
+
+}
+
+.award{
+        color:rgb(73, 69, 65)
+}
+
+.top-section {
+        display: flex;
+        align-items: centre;
+        justify-content: space-between;
+        border-radius: 20px;
+        margin: 20px 40px;
+        padding: 40px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgb(133, 118, 111)
+}
+
+.left {
+        flex: 1;
+        padding-right: 40px;
+        margin-right: 40px;
+        border-right: 2px solid rgb(94, 79, 72)
+}
+
+.left h1 {
+        font-size: 18px;
+        line-height: 1.6;
+        color:rgb(94, 79, 72)
+}
+
+.right img{
+        max-width: 100%;
+        height: 350px;
+        width: auto;
+        border-radius: 15px;
+        box-shadow: 5px 5px 20px rgba(0,0,0,0.1);
+}
+
+.stats-list {
+        padding-left: 0;
+        margin: 15px 0;
+}
+
+.stats-list li {
+        margin-bottom: 8px;
+        padding: 10px 15px;
+        font-size: 16px;
+}
+
+.average {
+         color:rgb(94, 79, 72)
+}
+
+.page-title {
+        text-align: center;
+        margin-top: 40px;
+        margin-bottom: 20px;
+        font-size: 40px;
+        font-weight: bold;
+        color:rgb(136, 115, 105); 
+}
+
+.banner {
+        background-color:rgb(248, 245, 241);
+        border-radius: 15px;
+        margin: 20px 40px;
+        box-shadow: 0 5px 10px rgb(133, 118, 111);;
+        padding: 60px 20px;
+}
+
+.subtitle {
+        color: rgb(94, 79, 72);
+        font-size: 18px;
+        margin-top: 10px;
+        text-align: center;
+}
+
+.farms_heading {
+        text-align: center;
+        color: rgb(94, 79, 72);
+        font-size: 35px;
+        font-weight: bold;
+        margin-top: 45px;
+}
+
+footer {
+     background: rgb(94, 79, 72);
+     color: white;
+     text-align: center;
+     padding: 2rem;
+     margin-top: 3rem;
+     font-weight: bold;
+}
+
+</style>
+<div class="banner">
+        <h1 class="page-title">Grain Yield Impact</h1>
+        <p class="subtitle"> Discover Award Winning Grain Farms and the Environmental Impact of Grain Farming.</p>
+</div>
+
+<div class="top-section">
+        <div class="left"> 
+                <h2 class="average">Average Carbon Footprint</h2>
+                <ul class="stats-list">
+                        <li><strong>Oats:</strong>232kg CO2e/t</li>
+                        <li><strong>Wheat:</strong>242kg CO2e/t</li>
+                        <li><strong>Oilseed Rape:</strong> 413kg CO2e/t</li>
+                </ul>
+                <p>Tirlan Research shows that the Carbon Footprint of Irish Grains is one of the lowest in the world.</p>
+                <p>Techniques such as straw incorporation make some Irish crops carbon neutral.</p>
+
+        </div>
+        <div class="right">
+                <img src="{% static 'grain/images/grain_image2.jpg' %}" alt="Grain Field">
+        </div>
+</div>
+
+
+<h2 class="farms_heading"> Award Winning Grain Farms </h2>
+
+
+<div class="farm-container">
+        {% for farm in farms %}
+
+        <div class="farm-box">
+                <h3 class="name">
+                        {{farm.name}}
+                </h3>
+
+                <p class="location">
+                        {{farm.location}}
+                </p>
+
+                <p class="award">
+                        {{farm.award}}
+                </p>
+        </div>
+        {% endfor %}
+</div>
+
+
+
+
+
+
+<footer>
+        <p>© 2026 A132 CSC1025. All rights reserved.</p>
+</footer>
+
+{% endblock %}
