@@ -6,7 +6,7 @@
 ### Project Description
 **RegenTrace Network** is a Django-based web application that provides transparent supply chain traceability for Ireland's regenerative agriculture sector. The platform visualizes farm-to-fork journeys for sustainably produced beef, dairy, vegetables, and grains, empowering consumers to make environmentally conscious purchasing decisions while supporting regenerative farming practices.
 
-Regenerative agriculture focuses on soil health, carbon tracking, and biodiversity restoration. Our platform bridges the gap between regenerative farmers and conscious consumers by tracking products through every stage of the supply chain—from farm certification to retail shelf—complete with carbon footprint calculations and sustainability metrics.
+Regenerative agriculture focuses on soil health, carbon tracking, and biodiversity restoration. Our platform bridges the gap between regenerative farmers and conscious consumers by tracking products through every stage of the supply chain—from farm  to retail shelf—complete with carbon footprint calculations and sustainability metrics.
 
 ### Group Members
 
@@ -26,4 +26,6 @@ This is normal - they create the initial vegetable data automatically.
 ## Hidden Treasure Page
 
 Visit any URL like `http://127.0.0.1:8000/apple/42/banana/` (three alphanumeric parts separated by `/`) to discover a creative fortune-telling treasure page. Not in navigation!
+
+
 
