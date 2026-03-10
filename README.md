@@ -27,5 +27,7 @@ This is normal - they create the initial vegetable data automatically.
 
 Visit any URL like `http://127.0.0.1:8000/apple/42/banana/` (three alphanumeric parts separated by `/`) to discover a creative fortune-telling treasure page. Not in navigation!
 
-
+## Branches
+- main: Final product
+- Development: Integration
 
