@@ -8,16 +8,6 @@
 
 Regenerative agriculture focuses on soil health, carbon tracking, and biodiversity restoration. Our platform bridges the gap between regenerative farmers and conscious consumers by tracking products through every stage of the supply chain—from farm  to retail shelf—complete with carbon footprint calculations and sustainability metrics.
 
-### Group Members
-
-Mario Ciuciu - mario.ciuciu2@mail.dcu.ie - 31075 - Chair & Scribe/Recorder
-
-Emmanuel Atuns - emmanuel.atuns2@mail.dcu.ie - 55778 - Timekeeper
-
-Ivanna Vereshchynska - ivanna.vereshchynska2@mail.dcu.ie - 28425 - Sceptic / Energiser
-
-Chirag Sapakale - chirag.sapakale2@mail.dcu.ie - 38568 - Reader & Reviewer/Observer
-
 ## Note:
 please use 'python manage.py migrate'command before you runserver
 The first time you run `migrate`, multiple migrations will run.
